@@ -34,13 +34,13 @@ input { width: 100%; min-height: 52px; padding: 0 14px; border: 1px solid var(--
 #pin { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px; border: 3px solid #c2410c; border-radius: 50%; background: rgb(194 65 12 / .16); pointer-events: none; z-index: 1; }
 #pin::after { content: ""; position: absolute; inset: 0; margin: auto; width: 12px; height: 12px; border-radius: 50%; background: #c2410c; box-shadow: 0 0 0 3px #fff; }
 #locate { position: absolute; right: 12px; bottom: 28px; z-index: 1; min-height: 48px; padding: 0 16px; border: 0; border-radius: 24px; background: var(--card); color: var(--accent); font-weight: 650; box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
-/* Los coches se ven en el mapa como placas de calle */
-.flag { width: auto !important; height: auto !important; transform-origin: 0 0; }
-.flag span { position: absolute; left: 0; bottom: 8px; transform: translateX(-50%); padding: 5px 11px; border-radius: 7px; background: #12439b; color: #fff; font: 700 15px/1.2 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgb(0 0 0 / .5); }
-.flag span::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -7px; border: 7px solid transparent; border-top-color: #12439b; border-bottom: 0; }
-/* Si coinciden, un coche se rotula por encima y el otro por debajo */
-.flag.below span { bottom: auto; top: 8px; }
-.flag.below span::after { top: auto; bottom: 100%; border: 7px solid transparent; border-bottom-color: #12439b; border-top: 0; }
+/* Un coche se dibuja justo encima de su punto y el otro justo debajo, para que no se tapen si están juntos */
+.flag { width: 0 !important; height: 0 !important; }
+.flag::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #12439b; box-shadow: 0 0 0 2px #fff; }
+.flag div { position: absolute; left: 0; bottom: 5px; transform: translateX(-50%); display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; }
+.flag.below div { bottom: auto; top: 6px; flex-direction: column; }
+.flag svg { display: block; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .4)); }
+.flag b { padding: 1px 7px; border-radius: 5px; background: #12439b; color: #fff; font: 700 13px/1.35 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 0 0 1px #fff; }
 
 #panel { background: var(--bg); padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); max-height: 62dvh; overflow: auto; }
 #status { margin: 0 2px 8px; color: var(--dim); font-size: 16px; }

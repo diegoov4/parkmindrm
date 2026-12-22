@@ -3,6 +3,24 @@ import * as L from './vendor/leaflet.js';
 const $ = (s) => document.querySelector(s);
 const ZOOM = 18;
 
+const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#15181c" stroke="#fff" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${r * 0.5}" fill="#b9c1ca"/>`;
+const DRAWINGS = {
+  // Utilitario negro, bajo y de portón corto
+  polo: `<svg viewBox="0 0 64 32" width="50" height="25" aria-hidden="true">
+    <path d="M3 25V16Q3 13 5 11L10 4.5Q11.5 3 14 3H31Q34 3 36.5 5L44 11.500L56 14Q61 15 61 19V25Q61 26 60 26H4Q3 26 3 25Z" fill="#16181c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M8.5 11.500L12.5 6H23V11.500ZM25.5 6H31Q33 6 34.5 7.300L39.5 11.500H25.500Z" fill="#9fc3dc"/>
+    <path d="M24.2 12.500V23" stroke="#5a626c"/><path d="M57 16.500H60.500V19H58Z" fill="#ffe9a3"/><path d="M3.5 14.500H6.500V18.500H3.500Z" fill="#e0413a"/>
+    ${wheel(15, 25.5, 5)}${wheel(49, 25.5, 5)}</svg>`,
+  // SUV blanco, más largo y alto, con barras de techo y bajos oscuros
+  tucson: `<svg viewBox="0 0 80 44" width="70" height="38.5" aria-hidden="true">
+    <path d="M16 4H43" stroke="#2b3138" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M3 33V18Q3 16 4.5 14L11 7Q12.5 5.5 15 5.500H42Q45 5.5 47.5 7.500L56 15L71 17.500Q77 18.5 77 24V33Q77 35 75 35H5Q3 35 3 33Z" fill="#fff" stroke="#2b3138" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M9 15L14 9.500H24V15ZM26.5 9.500H37V15H26.500ZM39.5 9.500H42Q44 9.5 45.5 10.800L50.5 15H39.500Z" fill="#35506a"/>
+    <path d="M4 30H76V33Q76 34 75 34H5Q4 34 4 33Z" fill="#59616b"/>
+    <path d="M25.2 16V29M38.2 16V29" stroke="#a5adb7"/><path d="M71 20H76V23.500H73Z" fill="#ffd766" stroke="#2b3138" stroke-width=".6"/><path d="M4 18H8V23H4Z" fill="#e0413a"/>
+    ${wheel(18, 34.5, 7)}${wheel(62, 34.5, 7)}</svg>`,
+};
+
 let data = null;
 let map = null;
 let markers = [];
@@ -129,7 +147,7 @@ function render() {
   $('#cars').replaceChildren(...data.cars.map(card));
   markers.forEach((m) => m.remove());
   markers = data.cars.flatMap((c, i) => (c.parked ? [L.marker([c.parked.lat, c.parked.lng], {
-    icon: L.divIcon({ className: `flag${i ? ' below' : ''}`, html: el('span', { textContent: c.name }), iconSize: [0, 0] }),
+    icon: L.divIcon({ className: `flag${i ? ' below' : ''}`, html: `<div>${DRAWINGS[c.id]}<b>${c.name}</b></div>`, iconSize: [0, 0] }),
     keyboard: false,
   }).on('click', () => view(c)).addTo(map)] : []));
   map.invalidateSize();
