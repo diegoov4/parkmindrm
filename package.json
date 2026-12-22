@@ -1,0 +1,13 @@
+{
+  "name": "parkmindrm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply parkmindrm --local && wrangler dev",
+    "test": "node --test",
+    "deploy": "wrangler d1 migrations apply parkmindrm --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

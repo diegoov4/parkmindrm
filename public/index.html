@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Dónde está el coche?</title>
+<meta name="theme-color" content="#eceff3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coches">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>¿Dónde está el coche?</h1>
+  <label>Tu nombre <input name="name" autocomplete="given-name" maxlength="20" required></label>
+  <label>Código familiar <input name="code" type="password" autocomplete="current-password" required></label>
+  <button class="primary">Entrar</button>
+  <p class="hint">Solo se pide una vez en cada móvil.</p>
+</form>
+
+<main id="app" hidden>
+  <div id="stage">
+    <div id="map"></div>
+    <div id="pin" aria-hidden="true"></div>
+    <button id="locate">Mi posición</button>
+  </div>
+  <section id="panel">
+    <p id="status" role="status"></p>
+    <div id="cars"></div>
+  </section>
+</main>
+
+<div id="toast" role="status" hidden><span></span><button hidden>Deshacer</button></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

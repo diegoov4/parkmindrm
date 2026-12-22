@@ -1,0 +1,10 @@
+{
+  "name": "parkmindrm",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // Sin "database_id": wrangler crea la base de datos o la enlaza por nombre al desplegar.
+  "d1_databases": [{ "binding": "DB", "database_name": "parkmindrm", "migrations_dir": "migrations" }]
+}
