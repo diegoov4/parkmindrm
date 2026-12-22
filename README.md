@@ -10,7 +10,8 @@ Para buscar un coche, toca su nombre: lo enseña en el mapa y **Cómo llegar** a
 
 ## Cómo está hecha
 
-Un Worker de Cloudflare (`src/worker.js`) con base de datos D1, y HTML, CSS y JS sin frameworks en `public/`.
+Un Worker de Cloudflare (`src/worker.js`) con base de datos D1, y HTML, CSS y JS sin frameworks en `public/`,
+que `scripts/embed.mjs` empaqueta dentro del Worker al publicar.
 Los coches están en `src/worker.js`.
 
 El mapa (Leaflet, en `public/vendor/`) y los nombres de calle salen de OpenStreetMap, sin clave. Por eso OpenStreetMap recibe
